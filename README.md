@@ -16,9 +16,10 @@ and automated incident response.
 
 ## Project Phases
 | Phase | Description | Status |
-[Phase 1 - Detection](./phase-1/) | Exposed VM, collected real attack data | ✅ Complete |
-[Phase 2 - Hardening](./phase-2/) | Hardened VM, reduced attack surface | 🔄 In Progress |
-[Phase 3 - Automation](./phase-3/) | Built automated alert and response playbooks | ⏳ Coming Soon |
+|---|---|---|
+| [Phase 1 - Detection](./phase-1/) | Exposed VM, collected real attack data | ✅ Complete |
+| [Phase 2 - Hardening](./phase-2/) | Hardened VM, reduced attack surface | 🔄 In Progress |
+| [Phase 3 - Automation](./phase-3/) | Built automated alert and response playbooks | ⏳ Coming Soon |
 
 ## Results Summary
 - 5000+ real world brute force attempts captured
