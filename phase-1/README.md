@@ -65,6 +65,29 @@ attackers.
 
 <img width="450" height="537" alt="FIREWALL1" src="https://github.com/user-attachments/assets/f4c34de8-4fd6-4b1d-a4f2-775821c02bdf" />
 
+## Step 4: Connect Log Analytics Workspace
+
+I created a **Log Analytics Workspace** inside the same Resource 
+Group as the Virtual Machine. Log Analytics Workspace acts as the 
+central hub that collects and stores all the logs from the VM.
+
+To get the VM's logs flowing into the workspace, I connected it 
+through **Microsoft Sentinel (now accessed via the Microsoft 
+Defender portal)**. Inside Sentinel I set up the **Windows Security 
+Events** data connector which installed the **Azure Monitor Agent** 
+on the VM and created a **Data Collection Rule (DCR)**. This told 
+Azure to collect Windows Security Events from the VM and send them 
+to the Log Analytics Workspace.
+
+Windows Security Events include critical events such as:
+- **Event ID 4624** — Successful login
+- **Event ID 4625** — Failed login (attacker activity)
+- **Event ID 4648** — Logon using explicit credentials
+
+Without this step, no logs would flow into Sentinel and attack 
+traffic would not be visible.
+
+
 
 
 
