@@ -29,6 +29,41 @@ Virtual Machine** inside that Virtual Network.
 
 ## Step 2 — Open NSG Inbound Rules
 
+After the Virtual Machine was set up, I configured the **Network 
+Security Group (NSG)** rules to allow all inbound traffic into the 
+VM. I did this by creating an inbound rule that allowed any protocol, 
+any port, and any source IP address (0.0.0.0/0) to connect to the 
+machine.
+
+This essentially removed all network level protection from the VM, 
+making it visible and accessible to anyone on the internet. The 
+purpose of this was to attract automated bots and malicious actors 
+so that their attack traffic could be captured and analyzed in 
+Microsoft Sentinel.
+
+<img width="573" height="667" alt="Screenshot 2026-05-23 at 3 10 11 PM" src="https://github.com/user-attachments/assets/47be15af-a88c-472f-acee-2b6febba805c" />
+
+## Step 3 - Disable Windows Firewall
+
+After the Virtual Machine was deployed, I started it up and logged 
+in via **RDP (Remote Desktop Protocol)**. Once inside the VM, I 
+disabled the Windows Firewall by opening the Run dialog and typing 
+**wf.msc** to open the **Windows Defender Firewall with Advanced 
+Security** console. From there I navigated to **Windows Defender 
+Firewall Properties** and turned the firewall off for all three 
+profiles:
+
+- **Domain Profile** — turned Off
+- **Private Profile** — turned Off
+- **Public Profile** — turned Off
+
+Disabling the firewall removed the last layer of host-based 
+protection on the VM, making it fully exposed to any inbound 
+traffic from the internet. Combined with the open NSG rules from 
+Step 2, the VM was now completely visible and vulnerable to 
+attackers.
+
+<img width="450" height="537" alt="FIREWALL1" src="https://github.com/user-attachments/assets/f4c34de8-4fd6-4b1d-a4f2-775821c02bdf" />
 
 
 
