@@ -25,9 +25,11 @@ created a **Virtual Network (VNet)** which acts as the private
 network that the VM would live in. Finally I deployed a **Windows 
 Virtual Machine** inside that Virtual Network.
 
-<img width="1378" height="702" alt="Screenshot 2026-05-23 at 2 13 25 PM" src="https://github.com/user-attachments/assets/c3334e5b-be40-432e-973e-6c8be827b966" />
+<img width="1240" height="703" alt="Screenshot 2026-05-23 at 2 31 15 PM" src="https://github.com/user-attachments/assets/e55df0ff-6f44-40cb-95aa-f229c4861cb3" />
 
-## Step 2 — Disable the Windows Firewall
+## Step 2 — Open NSG Inbound Rules
+
+
 
 
 
