@@ -87,6 +87,102 @@ Windows Security Events include critical events such as:
 Without this step, no logs would flow into Sentinel and attack 
 traffic would not be visible.
 
+<img width="1400" height="704" alt="Screenshot 2026-05-24 at 2 35 02 PM" src="https://github.com/user-attachments/assets/241f985d-c108-4d9a-a1cf-426fd739ceae" />
+
+## Step 5: Create Watchlist
+
+To be able to visualize where attacks were coming from on a world 
+map, I needed to enrich the raw attacker IP addresses with geographic 
+location data. I did this by creating a **Watchlist** in Microsoft 
+Sentinel using a **GeoIP CSV file** sourced from 
+**Josh Madakor's** cybersecurity lab resources.
+
+The CSV file contained a comprehensive list of IP network ranges 
+mapped to their geographic locations including:
+- **City and Country**
+- **Latitude and Longitude**
+
+Once the watchlist was uploaded, it could be joined against the 
+failed login event logs using KQL queries. This allowed each 
+attacker IP address to be matched against the GeoIP data and 
+enriched with their real world geographic location, which was 
+then used to plot them on the attack map.
+
+<img width="1440" height="707" alt="Screenshot 2026-05-24 at 2 44 36 PM" src="https://github.com/user-attachments/assets/8ab7de4b-9d88-490d-a30d-8f5b991071e0" />
+
+## Step 6 — Running KQL Queries to Analyze Attack Traffic
+
+Once the GeoIP watchlist was uploaded, I used **KQL (Kusto Query 
+Language)** in Log Analytics Workspace to query the incoming 
+security event logs and analyze the attack traffic.
+
+I started with a simple query to isolate all failed login attempts 
+using **Event ID 4625:**
+
+```kql
+SecurityEvent
+| where EventID == 4625
+| order by TimeGenerated desc
+```
+
+This returned all failed login attempts against the VM ordered by 
+most recent first. From there I expanded the query to enrich each 
+attacker IP address with geographic location data from the GeoIP 
+watchlist using the **ipv4_lookup** function:
+
+```kql
+let GeoIPDB_FULL = _GetWatchlist("geoip");
+let WindowsEvents = SecurityEvent
+| where EventID == 4625
+| order by TimeGenerated desc
+| evaluate ipv4_lookup(GeoIPDB_FULL, IpAddress, network);
+WindowsEvents
+| project TimeGenerated, Computer, AttackerIp = IpAddress, 
+  cityname, countryname, latitude, longitude
+```
+
+This query:
+- Pulled all failed login attempts **(Event ID 4625)**
+- Matched each attacker IP against the **GeoIP watchlist**
+- Returned the attacker's **city, country, latitude and longitude**
+- This enriched data was then used to plot attackers on the world map
+
+I also ran additional queries to further analyze the attack patterns:
+
+```kql
+// Top attacking IPs by volume
+SecurityEvent
+| where EventID == 4625
+| summarize Attempts = count() by IpAddress
+| sort by Attempts desc
+```
+
+```kql
+// Attack volume over time by hour
+SecurityEvent
+| where EventID == 4625
+| summarize Attempts = count() by bin(TimeGenerated, 1h)
+| sort by TimeGenerated desc
+```
+
+```kql
+// Usernames attackers were attempting to use
+SecurityEvent
+| where EventID == 4625
+| summarize Attempts = count() by Account
+| sort by Attempts desc
+```
+
+These queries helped identify:
+- **Which IPs** were attacking most aggressively
+- **When** attack traffic was peaking
+- **What usernames** attackers were attempting to use
+  
+<img width="1440" height="813" alt="Screenshot 2026-05-24 at 2 55 03 PM" src="https://github.com/user-attachments/assets/82ec161d-593f-4308-aceb-55e8223f4c38" />
+
+## Step 7: Build Attacker Map
+
+
 
 
 
