@@ -182,6 +182,56 @@ These queries helped identify:
 
 ## Step 7: Build Attacker Map
 
+To visually display where attack traffic was originating from, I 
+created a custom **Workbook** in Microsoft Sentinel accessed via 
+the **Microsoft Defender portal**. Inside the workbook I added a 
+**Map Visualization** and used the KQL query provided by 
+**Josh Madakor** which enriched attacker IP addresses with 
+geographic data from the GeoIP watchlist. The query used the 
+**latitude** and **longitude** fields to plot each attacker's 
+location as a bubble on the world map. The bubble size was scaled 
+based on the number of attempts from each location, meaning the 
+more attacks from a location the larger the bubble appeared.
+
+The result was an interactive world map that visually showed where 
+attack traffic was coming from in real time. This is a technique 
+commonly used by SOC analysts to identify geographic patterns in 
+attack traffic and prioritize responses based on origin.
+
+<img width="1122" height="657" alt="Screenshot 2026-05-25 at 3 06 11 PM" src="https://github.com/user-attachments/assets/682223e9-907f-4f97-a344-fae613ab460e" />
+
+## Results
+
+| Location | Attempts |
+|---|---|
+| Monóver, Spain | 4,970 |
+| Sweden | 9 |
+| Taipei, Taiwan | 3 |
+| Tokyo, Japan | 1 |
+
+- **Total failed login attempts:** 4,983+
+- **Countries that attacked:** 4 (Spain, Sweden, Taiwan, Japan)
+- **Dominant attacker:** Monóver, Spain accounting for 99% of 
+  all attack traffic
+- **Time to first attack:** Within hours of VM being exposed
+
+
+---
+
+## Key Takeaways
+
+- Exposed systems on the public internet are discovered and 
+  attacked within hours by automated bots
+- The overwhelming majority of attack traffic came from a 
+  single location in Spain, suggesting a dedicated botnet 
+  or automated scanning tool
+- Attackers consistently targeted common usernames such as 
+  Administrator and admin, highlighting why default 
+  credentials are dangerous
+- Microsoft Sentinel's workbook visualization made it easy 
+  to identify geographic attack patterns at a glance
+- This phase demonstrated exactly the kind of threat 
+  activity SOC analysts monitor and respond to daily
 
 
 
